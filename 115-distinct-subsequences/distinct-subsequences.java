@@ -10,21 +10,19 @@ class Solution {
             return dp[i][j];
         }
         if(s.charAt(i)==t.charAt(j)){
-            int pick = solve(s, t, i+1, j+1, dp);
+            // Now we have 2 possibilities either to hold it or to skip it
+            int take= solve(s, t, i+1, j+1, dp);
             int skip= solve(s, t, i+1, j, dp);
-            return  dp[i][j]=pick + skip;
+            return dp[i][j]=take+skip;
         }
-        // If the character is not equal, then directly skip it..
-        int skip = solve( s, t, i+1, j, dp);
-        return dp[i][j]= skip;
+        int skip= solve(s, t, i+1, j, dp);
+        return dp[i][j]=skip;
     }
     public int numDistinct(String s, String t) {
         int[][] dp= new int[s.length()][t.length()];
-
-        for(int[] i: dp){
+        for(int[]i: dp){
             Arrays.fill(i, -1);
         }
-        return solve(s, t, 0, 0, dp);
+        return solve(s,t, 0 , 0, dp);
     }
-
 }
