@@ -1,18 +1,4 @@
 class Solution {
-    private static int solve(int i, int j, int[] arr, int[][] dp){
-        if(i>j){
-            return 0;
-        }
-        if(dp[i][j]!=-1){
-            return dp[i][j];
-        }
-        int mini= 1_000_000_000;
-        for(int idx=i; idx<=j; idx++){
-            int cost= arr[j+1] - arr[i-1] + solve(i, idx-1, arr, dp)+ solve(idx+1, j, arr, dp);
-            mini= Math.min(mini, cost);
-        }
-        return dp[i][j]=mini;
-    }
     public int minCost(int n, int[] cuts) {
         int m= cuts.length;
         int[] arr = new int[m + 2];
@@ -25,11 +11,21 @@ class Solution {
         }
 
         Arrays.sort(arr);
-        int[][] dp= new int[m+1][m+1];
-        for(int[] i: dp){
-            Arrays.fill(i, -1);
+        int[][] dp= new int[m+2][m+2];
+
+        for(int i=m; i>=1; i--){
+            for(int j=i; j<=m; j++){
+                if(i>j){
+                    continue;
+                }
+                int mini= 1_000_000_000;
+                for(int idx=i; idx<=j; idx++){
+                    int cost= arr[j+1] - arr[i-1] + dp[i][idx-1] + dp[idx+1][j];
+                    mini= Math.min(mini, cost);
+                }
+                dp[i][j]=mini;
+            }
         }
-        return solve(1, m, arr, dp);
-        
+        return dp[1][m];    
     }
 }
