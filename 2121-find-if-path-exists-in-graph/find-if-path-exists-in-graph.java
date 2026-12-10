@@ -1,7 +1,9 @@
 class Solution {
     public boolean validPath(int n, int[][] edges, int source, int destination) {
         ArrayList<ArrayList<Integer>> adj= new ArrayList<>();
-
+        if(source==destination){
+            return true;
+        }
         for(int i=0; i<n; i++){
             adj.add(new ArrayList<>());
         }
